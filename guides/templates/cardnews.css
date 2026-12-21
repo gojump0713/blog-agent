@@ -1,0 +1,75 @@
+/* 카드뉴스 공통 스타일
+   - 캔버스 1080 x 1350 (4:5). 1:1로 만들 때는 body 에 class="square" 를 붙인다(1080 x 1080).
+   - 폰트 'A2Z'(에이투지체)는 tools/capture.py --brand-fonts 가 캡처할 때 주입한다.
+   - 이 파일을 output/[주제]/카드뉴스/html/cardnews.css 로 복사해 쓰고, 색·간격은 여기 변수만 고친다. */
+:root {
+  --bg: #241013;          /* 표지 WebP 하단과 같은 짙은 적갈색 */
+  --bg-soft: #33181b;
+  --ink: #fff8ee;         /* 제목·본문 */
+  --ink-sub: #e6d6c8;     /* 보조 문장 */
+  --accent: #f3d277;      /* 노란 강조 (소제목·번호·키워드) */
+  --brand: #fff3dc;
+  --line: rgba(243, 210, 119, 0.28);
+  --pad: 84px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 1080px; height: 1350px; overflow: hidden; position: relative;
+  background: radial-gradient(120% 80% at 85% 0%, #4a2420 0%, var(--bg) 58%);
+  color: var(--ink); font-family: 'A2Z', 'Malgun Gothic', sans-serif;
+  word-break: keep-all; letter-spacing: -0.01em;
+}
+body.square { height: 1080px; }
+
+/* 모든 장 공통: 위 브랜드, 아래 쪽 번호 */
+.brand { position: absolute; top: 64px; left: var(--pad); font-weight: 600; font-size: 32px; color: var(--brand); }
+.page { position: absolute; top: 64px; right: var(--pad); font-weight: 500; font-size: 28px; color: var(--accent); }
+.foot { position: absolute; bottom: 60px; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between;
+        font-weight: 500; font-size: 26px; color: var(--ink-sub); }
+.foot .next { color: var(--accent); }
+
+/* 본문 영역 */
+.wrap { position: absolute; top: 170px; bottom: 150px; left: var(--pad); right: var(--pad);
+        display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+.num { font-weight: 800; font-size: 120px; line-height: 1; color: var(--accent); }
+.kicker { font-weight: 500; font-size: 36px; color: var(--accent); }
+h1 { margin: 0; font-weight: 800; font-size: 84px; line-height: 1.18; }
+h2 { margin: 0; font-weight: 800; font-size: 72px; line-height: 1.22; }
+p { margin: 0; font-weight: 400; font-size: 40px; line-height: 1.55; color: var(--ink-sub); }
+em, .hl { font-style: normal; color: var(--accent); }
+.rule { width: 96px; height: 6px; border-radius: 3px; background: var(--accent); }
+
+/* 목록·체크 */
+ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 26px; }
+li { position: relative; padding: 30px 34px 30px 96px; border: 2px solid var(--line); border-radius: 24px;
+     background: rgba(255, 248, 238, 0.04); font-weight: 500; font-size: 38px; line-height: 1.4; }
+li::before { content: "✓"; position: absolute; left: 34px; top: 26px; font-weight: 800; font-size: 40px; color: var(--accent); }
+li small { display: block; margin-top: 8px; font-weight: 400; font-size: 30px; color: var(--ink-sub); }
+
+/* 숫자 강조 */
+.stat { font-weight: 800; font-size: 200px; line-height: 1; color: var(--accent); }
+.stat span { font-size: 80px; margin-left: 10px; color: var(--ink); }
+.note { font-size: 28px; color: var(--ink-sub); opacity: 0.8; }
+
+/* 비교 (전/후, A/B) */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.vs > div { padding: 36px 32px; border-radius: 24px; background: var(--bg-soft); border: 2px solid var(--line); }
+.vs > div.on { border-color: var(--accent); }
+.vs b { display: block; margin-bottom: 14px; font-weight: 800; font-size: 40px; color: var(--accent); }
+.vs span { font-weight: 400; font-size: 32px; line-height: 1.5; color: var(--ink-sub); }
+
+/* 표지: 위쪽에 장면 이미지, 아래로 갈수록 어두워짐 */
+body.cover { background: var(--bg); }
+.cover .scene { position: absolute; inset: 0 0 auto 0; height: 1080px; background-size: cover; background-position: center; }
+.cover .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,16,19,0.30) 0%, rgba(36,16,19,0) 16%,
+                rgba(36,16,19,0) 40%, rgba(36,16,19,0.92) 66%, var(--bg) 78%); }
+.cover .wrap { top: auto; bottom: 150px; justify-content: flex-end; gap: 28px; }
+.cover h1 { font-size: 92px; }
+body.cover.square .scene { height: 1080px; }
+body.cover.square .shade { background: linear-gradient(180deg, rgba(36,16,19,0.30) 0%, rgba(36,16,19,0) 18%,
+                rgba(36,16,19,0) 34%, rgba(36,16,19,0.94) 62%, var(--bg) 76%); }
+
+/* 마지막 장 */
+.cta { display: inline-block; align-self: flex-start; padding: 26px 40px; border-radius: 999px; background: var(--accent);
+       color: var(--bg); font-weight: 800; font-size: 38px; }

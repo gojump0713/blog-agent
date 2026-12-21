@@ -1,0 +1,29 @@
+# 개인 설정·비밀 정보
+.claude/settings.local.json
+.env
+.env.*
+
+# 임시 파일
+tmp/
+.tmp/
+__pycache__/
+*.pyc
+
+# 주제별 자료·산출물 (용량이 크고 개인 자료이므로 git에 올리지 않음)
+raw/*
+!raw/README.md
+output/*
+!output/.gitkeep
+user-images/*
+!user-images/.gitkeep
+
+# 직접 내려받아 넣는 폰트, 직접 모은 참고 이미지 (저작권 확인 없이 올라가지 않게 제외)
+webp-agent/font/*
+!webp-agent/font/README.md
+webp-agent/sample/*
+!webp-agent/sample/README.md
+guides/cover-samples/*
+!guides/cover-samples/README.md
+
+# 워크트리 작업 폴더
+.claude/worktrees/
